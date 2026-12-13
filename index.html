@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Antilia — 3D Reconstruction</title>
+<meta name="description" content="An explorable 3D reconstruction of Antilia, the 27-storey, 173 m residence of the Ambani family on Altamount Road, Mumbai." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Cg fill='%23d8b26a'%3E%3Crect x='13' y='4' width='6' height='4'/%3E%3Crect x='11' y='10' width='10' height='4'/%3E%3Crect x='14' y='16' width='4' height='4'/%3E%3Crect x='10' y='22' width='12' height='4'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+<canvas id="scene"></canvas>
+<div id="vignette"></div>
+
+<!-- intro -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-mark">A</div>
+    <div class="loader-title">ANTILIA</div>
+    <div class="loader-sub">Altamount Road &middot; Mumbai</div>
+    <div class="loader-bar"><span id="loaderBar"></span></div>
+    <div class="loader-note" id="loaderNote">assembling the tower</div>
+  </div>
+</div>
+
+<!-- brand -->
+<header id="brand">
+  <div class="brand-mark">A</div>
+  <div class="brand-text">
+    <h1>Antilia</h1>
+    <p>Altamount Road, Cumballa Hill, Mumbai</p>
+    <p class="brand-meta">27 storeys &middot; 173 m &middot; 37,000 m&sup2;</p>
+  </div>
+</header>
+
+<!-- facts -->
+<aside id="facts" class="panel">
+  <button id="factsToggle" class="panel-head" aria-expanded="true">
+    <span>The building</span>
+    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+  </button>
+  <div class="panel-body">
+    <dl class="stats">
+      <div><dt>Height</dt><dd>173 m <span>568 ft</span></dd></div>
+      <div><dt>Floors</dt><dd>27 <span>double height</span></dd></div>
+      <div><dt>Area</dt><dd>37,000 m&sup2; <span>400,000 sq ft</span></dd></div>
+      <div><dt>Plot</dt><dd>4,532 m&sup2;</dd></div>
+      <div><dt>Completed</dt><dd>2010</dd></div>
+      <div><dt>Architects</dt><dd>Perkins &amp; Will <span>with Hirsch Bedner</span></dd></div>
+    </dl>
+    <ul class="facts-list">
+      <li>Six levels of parking for about 168 cars sit below the living floors.</li>
+      <li>Three helipads on the roof; nine high-speed lifts run the height.</li>
+      <li>A 50-seat theatre, a ballroom with 25-tonne chandeliers, a spa, a temple, terrace gardens and a room that makes snow.</li>
+      <li>Designed around the lotus and the sun; no two floors share a plan or a palette.</li>
+      <li>Named after Antillia, the phantom island of medieval maps.</li>
+      <li>The tower rests on splayed columns above the podium, and is engineered for a magnitude-8 earthquake.</li>
+    </ul>
+    <p class="note">Unofficial reconstruction. Massing and facade follow published photographs and figures; the interiors are illustrative, since the real plans have never been published.</p>
+  </div>
+</aside>
+
+<!-- controls -->
+<nav id="toolbar">
+  <div class="group views">
+    <button data-view="orbit" class="active">Orbit</button>
+    <button data-view="street">Street</button>
+    <button data-view="terrace">Terrace</button>
+    <button data-view="roof">Roof</button>
+    <button data-view="sea">From the sea</button>
+  </div>
+  <div class="group toggles">
+    <button id="btnXray" title="Cutaway (X)">Cutaway</button>
+    <button id="btnLabels" class="active" title="Labels (L)">Labels</button>
+    <button id="btnWalk" title="Walk (W)">Walk</button>
+  </div>
+</nav>
+
+<!-- time of day -->
+<div id="clock">
+  <div class="clock-row">
+    <span id="clockLabel">16:30</span>
+    <span id="clockPhase">afternoon</span>
+  </div>
+  <input id="timeSlider" type="range" min="0" max="24" step="0.05" value="16.5" aria-label="Time of day" />
+  <div class="clock-marks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+</div>
+
+<!-- hints -->
+<div id="hint">
+  <span><b>Drag</b> orbit</span>
+  <span><b>Scroll</b> zoom</span>
+  <span><b>Right-drag</b> pan</span>
+  <span id="hintWalk" hidden><b>WASD</b> move &middot; <b>Q/E</b> up-down &middot; <b>Shift</b> fast</span>
+</div>
+
+<div id="labels"></div>
+
+<div id="credit">Built by Instinct &middot; sources: Wikipedia, Guinness World Records, Architectural Digest India, Perkins &amp; Will</div>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
